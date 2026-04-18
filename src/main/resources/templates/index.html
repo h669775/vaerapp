@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="no" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Værapp</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #e8f0fe;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 16px;
+            color: #1a1a2e;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        p.undertittel {
+            color: #555;
+            margin-bottom: 32px;
+            font-size: 0.95rem;
+        }
+
+        form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1.5px solid #aac4ff;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #3b6aff;
+        }
+
+        button {
+            padding: 10px 18px;
+            background-color: #3b6aff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #2a52cc;
+        }
+
+        .feilmelding {
+            background-color: #ffe0e0;
+            color: #b00020;
+            border: 1px solid #f5c2c7;
+            padding: 12px 18px;
+            border-radius: 8px;
+            max-width: 420px;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        .vaerkort {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .vaerkort .by-navn {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .vaerkort .land {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .vaerkort img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .vaerkort .temp {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 8px 0 4px;
+        }
+
+        .vaerkort .beskrivelse {
+            text-transform: capitalize;
+            color: #444;
+            margin-bottom: 24px;
+        }
+
+        .detaljer {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .detaljer div {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .detaljer .etikett {
+            font-size: 0.78rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .detaljer .verdi {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌤 Værapp</h1>
+    <p class="undertittel">Søk etter vær i en hvilken som helst by</p>
+
+    <form action="/vær" method="get">
+        <input type="text" name="by" placeholder="F.eks. Oslo, Bergen..."
+               th:value="${sokeord}" autofocus/>
+        <button type="submit">Søk</button>
+    </form>
+
+    <!-- Feilmelding hvis by ikke ble funnet -->
+    <div class="feilmelding" th:if="${feil}" th:text="${feil}"></div>
+
+    <!-- Værkort vises kun hvis data er tilgjengelig -->
+    <div class="vaerkort" th:if="${vaer}">
+        <div class="by-navn" th:text="${vaer.by}">By</div>
+        <div class="land" th:text="${vaer.land}">Land</div>
+
+        <img th:src="'https://openweathermap.org/img/wn/' + ${vaer.ikonKode} + '@2x.png'"
+             th:alt="${vaer.beskrivelse}" />
+
+        <div class="temp" th:text="${#numbers.formatDecimal(vaer.temperatur, 1, 1)} + ' °C'">0 °C</div>
+        <div class="beskrivelse" th:text="${vaer.beskrivelse}">Beskrivelse</div>
+
+        <div class="detaljer">
+            <div>
+                <span class="etikett">Fuktighet</span>
+                <span class="verdi" th:text="${vaer.fuktighet} + ' %'">-</span>
+            </div>
+            <div>
+                <span class="etikett">Vind</span>
+                <span class="verdi" th:text="${vaer.vindhastighet} + ' m/s'">-</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

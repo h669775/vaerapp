@@ -1,0 +1,20 @@
+# Maven
+target/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# VS Code
+.vscode/
+
+# Miljøvariabler – ikke del API-nøkler på GitHub!
+application-local.properties
+
+# macOS
+.DS_Store
+
+# Loggfiler
+*.log

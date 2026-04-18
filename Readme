@@ -1,0 +1,97 @@
+# Værapp
+
+En enkel Spring Boot-applikasjon som lar deg søke oppværet i en valgfri by ved hjelp av [OpenWeatherMap](https://openweathermap.org/) sin gratis API.
+
+Laget som et læringsprosjekt for å bli bedre på Spring boot, REST-calls og Thymeleaf.
+
+---
+
+## Funksjonalitet
+
+- Søk etter vær i en hvilken som helst by verden over
+- Viser temperatur, værbeskrivelse, fuktighet og vindhastighet
+- Norskspråklig grensesnitt og værbeskrivelser
+- Responsivt og enkelt brukergrensesnitt
+
+---
+
+## Teknologi
+
+| Teknologi       | Versjon |
+|-----------------|---------|
+| Java            | 17      |
+| Spring Boot     | 3.2.3   |
+| Thymeleaf       | (inkl.) |
+| Maven           | 3.x     |
+| OpenWeatherMap  | API v2.5 |
+
+---
+
+## Kom i gang
+
+### 1. Klon prosjektet
+
+```bash
+git clone https://github.com/<ditt-brukernavn>/vaerapp.git
+cd vaerapp
+```
+
+### 2. Skaff en API-nøkkel
+
+Gå til [openweathermap.org](https://openweathermap.org/api) og opprett en gratis konto. Kopier API-nøkkelen din.
+
+### 3. Legg inn nøkkelen
+
+Åpne `src/main/resources/application.properties` og bytt ut plassholderverdien:
+
+```properties
+vaer.api.nokkel=DIN_API_NOKKEL_HER
+```
+
+### 4. Kjør applikasjonen
+
+```bash
+mvn spring-boot:run
+```
+
+Åpne nettleseren og gå til [http://localhost:8080](http://localhost:8080).
+
+---
+
+## Prosjektstruktur
+
+```
+src/
+└── main/
+    ├── java/no/student/vaerapp/
+    │   ├── VaerappApplication.java   # Startpunkt
+    │   ├── config/AppConfig.java     # Bean-konfigurasjon
+    │   ├── controller/VaerController.java
+    │   ├── model/VaerData.java
+    │   └── service/VaerService.java
+    └── resources/
+        ├── application.properties
+        └── templates/index.html
+```
+
+---
+
+## Kjøre tester
+
+```bash
+mvn test
+```
+
+---
+
+## Mulige forbedringer
+
+- Lagre søkehistorikk i en database (f.eks. H2 eller PostgreSQL)
+- Legge til 5-dagers varsel ved hjelp av forecast-endepunktet
+- Enhetstester for kontrollerlaget
+
+---
+
+## Lisens
+
+MIT
